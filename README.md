@@ -6,6 +6,10 @@ RDRS (Ransomware Detection and Response System) is a Python-based cybersecurity 
 
 The system provides automated monitoring, threat detection, alert generation, incident management, simulated quarantine, and a web-based security dashboard.
 
+## Dashboard Preview
+
+![RDRS Security Dashboard](screenshots/dashboard.png)
+
 ## Features
 
 - **File Monitoring:** Monitors file activities using Watchdog.
