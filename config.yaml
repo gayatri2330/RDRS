@@ -1,0 +1,26 @@
+# RDRS Configuration
+
+monitoring:
+  folder: "data/sandbox"
+  event_window_seconds: 60
+
+detection:
+  entropy_threshold: 7.0
+  modified_files_threshold: 10
+  rename_threshold: 5
+  cpu_threshold: 80
+
+threat_scoring:
+  rapid_changes: 40
+  mass_rename: 30
+  high_entropy: 25
+  cpu_spike: 15
+  unknown_process: 10
+
+response:
+  simulation_mode: true
+  quarantine_folder: "data/quarantine_simulation"
+
+logging:
+  folder: "logs"
+  level: "INFO"
