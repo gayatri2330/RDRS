@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from loguru import logger
 import yaml
@@ -18,23 +19,53 @@ def setup_logging():
 
     logger.remove()
 
-    log_files = {
-        "system": "system.log",
-        "events": "events.log",
-        "alerts": "alerts.log",
-        "errors": "errors.log",
-        "audit": "audit.log",
-    }
+    log_format = (
+        "{time:YYYY-MM-DD HH:mm:ss} | "
+        "{level} | {message}"
+    )
 
-    for name, filename in log_files.items():
-        logger.add(
-            log_folder / filename,
-            rotation="1 MB",
-            level="DEBUG" if name == "events" else "INFO",
-            format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}",
-        )
+    # General system log
+    logger.add(
+        log_folder / "system.log",
+        level="INFO",
+        filter=lambda record: record["extra"].get("log_type") == "system",
+        format=log_format,
+    )
 
-    logger.info("RDRS logging system initialized")
+    # File monitoring events
+    logger.add(
+        log_folder / "events.log",
+        level="INFO",
+        filter=lambda record: record["extra"].get("log_type") == "events",
+        format=log_format,
+    )
+
+    # Security alerts
+    logger.add(
+        log_folder / "alerts.log",
+        level="INFO",
+        filter=lambda record: record["extra"].get("log_type") == "alerts",
+        format=log_format,
+    )
+
+    # Errors
+    logger.add(
+        log_folder / "errors.log",
+        level="ERROR",
+        format=log_format,
+    )
+
+    # Audit and response actions
+    logger.add(
+        log_folder / "audit.log",
+        level="INFO",
+        filter=lambda record: record["extra"].get("log_type") == "audit",
+        format=log_format,
+    )
+
+    logger.bind(log_type="system").info(
+        "RDRS logging system initialized"
+    )
 
     return logger
 
@@ -42,8 +73,22 @@ def setup_logging():
 if __name__ == "__main__":
     app_logger = setup_logging()
 
-    app_logger.info("Test information message")
-    app_logger.warning("Test warning message")
+    app_logger.bind(log_type="system").info(
+        "Test system message"
+    )
+
+    app_logger.bind(log_type="events").info(
+        "Test file event"
+    )
+
+    app_logger.bind(log_type="alerts").warning(
+        "Test security alert"
+    )
+
+    app_logger.bind(log_type="audit").info(
+        "Test audit action"
+    )
+
     app_logger.error("Test error message")
 
     print("Logging setup completed successfully!")

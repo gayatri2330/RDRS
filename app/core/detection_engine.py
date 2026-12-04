@@ -1,5 +1,5 @@
 from concurrent.futures import process
-
+from loguru import logger
 from app.core.models import ProcessRecord
 from app.core.response_manager import simulate_quarantine
 from app.core.incident_manager import create_incident
@@ -173,6 +173,11 @@ def save_alert(score, description):
 
         db.add(alert)
         db.commit()
+
+        logger.bind(log_type="alerts").warning(
+            f"Security Alert | Severity: {severity} | "
+            f"Risk Score: {score}/100 | {description}"
+        )
 
         print("\nSecurity alert saved successfully!")
         print(f"Severity: {severity}")

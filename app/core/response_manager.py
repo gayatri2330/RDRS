@@ -41,7 +41,7 @@ def simulate_quarantine(file_path):
             f"Copy: {destination}"
         )
 
-        logger.info(message)
+        logger.bind(log_type="audit").info(message)
 
         print("\nSimulated quarantine successful!")
         print(f"Original file: {source}")

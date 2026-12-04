@@ -65,7 +65,7 @@ class RDRSFileHandler(FileSystemEventHandler):
         finally:
             db.close()
 
-        logger.info(message)
+        logger.bind(log_type="events").info(message)
         print(f"[{self.event_count}] {message}")
 
     def on_created(self, event):
